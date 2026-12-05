@@ -22,4 +22,7 @@ jobs:
             
             - name: Print triggering branch name
               run: |
-                echo "Branch: ${{ github.ref_name }}" 
+                echo "Branch: ${{ github.ref_name }}"
+            
+            - name: Deliberate failure
+              run: exit 1
