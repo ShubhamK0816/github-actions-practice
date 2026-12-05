@@ -9,3 +9,17 @@ jobs:
 
             - name: Print greeting
               run: echo "Hello from GitHub Actions!"
+
+            - name: Print current date and time
+              run: date
+
+            - name: List files in the repo
+              run: ls -la
+
+            - name: Print runner operating system
+              run: |
+                echo "Runner OS: ${{ runner.os }}"
+            
+            - name: Print triggering branch name
+              run: |
+                echo "Branch: ${{ github.ref_name }}" 
