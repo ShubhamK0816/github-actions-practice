@@ -32,4 +32,4 @@ jobs:
             # Pipeline Success
 
             - name: Deliberate failure
-              run: exit 1
+              run: exit 0
