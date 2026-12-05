@@ -6,9 +6,13 @@ jobs:
     # runs-on: ubuntu-latest
     runs-on: ${{ matrix.os }}
     strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        python-version: ['3.10', '3.11', '3.12']
+        fail-fast: false
+        matrix:
+            os: [ubuntu-latest, windows-latest]
+            python-version: ['3.10', '3.11', '3.12']
+            exclude:
+                - os: windows-latest
+                  python-version: '3.10'
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -20,3 +24,7 @@ jobs:
 
       - name: Print Python version
         run: python --version
+
+      - name: Deliberate failure on Ubuntu + Python 3.11
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+        run: exit 1
