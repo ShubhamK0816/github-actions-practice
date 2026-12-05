@@ -23,6 +23,13 @@ jobs:
             - name: Print triggering branch name
               run: |
                 echo "Branch: ${{ github.ref_name }}"
+
+            # Pipeline Failure
             
+            # - name: Deliberate failure
+            #   run: exit 1
+
+            # Pipeline Success
+
             - name: Deliberate failure
               run: exit 1
