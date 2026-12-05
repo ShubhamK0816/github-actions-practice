@@ -1,5 +1,11 @@
 name: hello
-on: push
+on: 
+  push:
+
+    # For a scheduled workflow
+
+  schedule:
+    - cron: '0 0 * * *'
 jobs:
     greet:
         runs-on: ubuntu-latest
