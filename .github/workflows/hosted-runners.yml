@@ -1,0 +1,88 @@
+name: Github Hosted Runners
+on:
+    workflow_dispatch:
+    push:
+            branches:
+                - main
+jobs:
+
+    # TASK : 1
+
+    ubuntu-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              run: |
+                echo "OS Name: $RUNNER_OS ($(uname -s))"
+                echo "Hostname: $(hostname)"
+                echo "Current User: $(whoami)"
+
+    windows-job:
+        runs-on: windows-latest
+        steps:
+            - name: Checkout code
+              run: |
+                echo "OS Name: $RUNNER_OS ($(uname -s))"
+                echo "Hostname: $(hostname)"
+                echo "Current User: $(whoami)"
+                
+    macos-job:
+        runs-on: macos-latest
+        steps:
+            - name: Checkout code
+              run: |
+                echo "OS Name: $RUNNER_OS ($(uname -s))"
+                echo "Hostname: $(hostname)"
+                echo "Current User: $(whoami)"
+
+
+            # Task : 2
+
+    check-versions:
+        strategy:
+            max-parallel: 1
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest, macos-latest]
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: Print Pre-installed Tool Versions (${{ matrix.os }})
+              run: |
+                echo "=== Docker ==="
+                docker --version
+
+                echo "=== Python ==="
+                python3 --version
+
+                echo "=== Node.js ==="
+                node --version
+
+                echo "=== Git ==="
+                git --version
+
+        # Task : 4
+
+    # run-on-labeled-machine:
+    #     runs-on: [self-hosted, my-linux-runner]
+    #     steps:
+    #         - name: Print Machine Details
+    #           run: |
+    #             echo "Hostname: $(hostname)"
+    #             echo "Working Directory: $(pwd)"
+    #             echo "Current User: $(whoami)"
+
+    #         - name: Create a Persistent File
+    #           run: |
+    #                 echo "Created by GitHub Actions on $(date)" > runner-proof.txt
+    #                 echo "Runner Name: $RUNNER_NAME" >> runner-proof.txt
+    #                 ls -la runner-proof.txt
+
+    #         - name: Verify File Inside Workflow
+    #           run: |
+    #             if [ -f "runner-proof.txt" ]; then
+    #                 echo "SUCCESS: runner-proof.txt exists!"
+    #             cat runner-proof.txt
+    #             else
+    #                 echo "ERROR: File not found"
+    #                 exit 1
+    #             fi
