@@ -1,0 +1,28 @@
+name: Task 3 - Job Outputs
+on:
+    workflow_dispatch:
+    push:
+        branches:
+            main
+jobs:
+    generate-date:
+        runs-on: ubuntu-latest
+        outputs:
+            current_date: ${{ steps.get-date.outputs.date_value }}
+
+        steps:
+            - name: Generate Today's Date
+              id: get-date
+              run: |
+                TODAY=$(date +'%Y-%m-%d %H:%M:%S UTC')
+                echo "Generated date: $TODAY"
+                echo "date_value=$TODAY" >> "$GITHUB_OUTPUT"
+        
+    consume-date:
+        runs-on: ubuntu-latest
+        needs: generate-date
+
+        steps:
+            - name: Read and Print Date Output
+              run: |
+                echo "Received date from previous job: ${{ needs.generate-date.outputs.current_date }}"
