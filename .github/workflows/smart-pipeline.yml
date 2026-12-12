@@ -1,0 +1,45 @@
+name: Task 5 - Smart Pipeline
+on:
+    push:
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check Out Code
+              uses: actions/checkout@v4
+
+            - name: Run Linter
+              run: |
+                echo "Running code style and lint checks..."
+                echo "Lint passed!"
+
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check Out Code
+              uses: actions/checkout@v4
+
+            - name: Run Tests
+              run: |
+                echo "Running unit and integration tests..."
+                echo "All tests passed!"
+
+    summary:
+        runs-on: ubuntu-latest
+        needs: [lint, test]
+        steps:
+            - name: Main Branch Push Notice
+              if: github.ref == 'refs/heads/main'
+              run: |
+                echo "Branch Type: Main branch push (${{ github.ref_name }})"
+
+            - name: Feature Branch Push Notice
+              if: github.ref != 'refs/heads/main'
+              run: |
+                echo "Branch Type: Feature branch push (${{ github.ref_name }})"
+
+            - name: Print Commit Message
+              run: |
+                echo "Commit SHA: ${{ github.sha }}"
+                echo "Commit Message: ${{ github.event.head_commit.message }}"
