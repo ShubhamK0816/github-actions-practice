@@ -1,0 +1,41 @@
+name: Task 4 - Conditionals
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+jobs:
+    step-conditionals-demo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: 1. Run only on main branch
+              if: github.ref == 'refs/heads/main'
+              run: echo "Running on the main branch!"
+
+            - name: 2. Step that intentionally fails (to test failure handling)
+              id: risky-step
+              run: |
+                echo "Simulating a step failure..."
+                exit 1
+
+            - name: 3. Run only when the previous step failed
+              if: failure() && steps.risky-step.outcome == 'failure'
+              run: echo "Caught the failure from risky-step! Running cleanup or alert..."
+
+            - name: 4. Step with continue-on-error enabled
+              id: flaky-step
+              continue-on-error: true
+              run: |
+                echo "This step fails, but won't fail the entire job."
+                exit 1
+
+            - name: 5. Next step runs normally after continue-on-error
+              run: |
+                echo "Job kept going! Outcome of flaky-step was: ${{ steps.flaky-step.outcome }}"
+        
+    push-only-job:
+        runs-on: ubuntu-latest
+        if: github.event_name == 'push'
+        steps:
+            - name: Deploy or Notify on Push
+              run: echo "This job only runs on push events, never on pull requests."
