@@ -1,0 +1,29 @@
+name: Task 3 - Upload Artifacts - Day 44
+on:
+    workflow_dispatch:
+    push:
+        branches: [main]
+
+jobs:
+    generate-and-upload:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Generate a Test Report File
+              run: |
+                mkdir -p reports
+                cat << 'EOF' > reports/test-report.txt
+                === Automated Test Report ===
+                Date: $(date -u)
+                Runner OS: $RUNNER_OS
+                Status: PASSED (12/12 tests)
+                EOF
+                echo "Generated at: $(date -u)" >> reports/test-report.txt
+                echo "Runner: $RUNNER_NAME" >> reports/test-report.txt
+                cat reports/test-report.txt
+
+            - name: Upload Test Report Artifact
+              uses: actions/upload-artifact@v4
+              with:
+                name: test-report
+                path: reports/test-report.txt
+                retention-days: 5
