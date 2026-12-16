@@ -1,0 +1,27 @@
+name: Task 2 - Docker Build & Publish - Day 45
+on:
+    push:
+        branches: [ main ]
+    workflow_dispatch:
+jobs:
+    build-docker-image:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: 1. Check Out Code
+              uses: actions/checkout@v4
+
+            - name: 2. Build and Tag Docker Image
+              env:
+                DOCKER_USER: ${{ secrets.DOCKER_USERNAME }}
+              run: |
+                # Tag with both 'latest' and the short Git commit SHA for traceability
+                
+                SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+                IMAGE_NAME="${DOCKER_USER}/github-actions-practice"
+
+                echo "Building image: ${IMAGE_NAME}:${SHORT_SHA} and ${IMAGE_NAME}:latest"
+                docker build -t "${IMAGE_NAME}:${SHORT_SHA}" -t "${IMAGE_NAME}:latest" .
+
+            - name: 3. Verify Local Runner Images
+              run: docker images
